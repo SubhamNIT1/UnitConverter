@@ -1,0 +1,49 @@
+<div style="text-align:center; margin-top:40px;">
+  <h1>Unit Converter</h1>
+
+  <form #converterForm="ngForm" (ngSubmit)="convert(converterForm)">
+    <label>
+      Category:
+      <select [(ngModel)]="selectedCategory" name="category" (change)="onCategoryChange()">
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </label>
+
+    <br /><br />
+
+    <label>
+      From:
+      <select [(ngModel)]="fromUnit" name="fromUnit">
+        <option *ngFor="let unit of unitsMap[selectedCategory]" [value]="unit">{{ unit }}</option>
+      </select>
+    </label>
+
+    <label style="margin-left:20px;">
+      To:
+      <select [(ngModel)]="toUnit" name="toUnit">
+        <option *ngFor="let unit of unitsMap[selectedCategory]" [value]="unit">{{ unit }}</option>
+      </select>
+    </label>
+
+    <br /><br />
+
+    <label>
+      Value:
+      <input type="number" [(ngModel)]="value" name="value" required 
+             #valueField="ngModel"
+             (ngModelChange)="customValueValidator(value)">
+    </label>
+
+    <div style="color:red;" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <br /><br />
+
+    <button type="submit" [disabled]="!converterForm.valid">Convert</button>
+  </form>
+
+  <h2 *ngIf="result !== 0">
+    Result: {{ result | number:'1.4-4' }} {{ toUnit }}
+  </h2>
+</div>
